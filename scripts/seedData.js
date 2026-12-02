@@ -43,6 +43,7 @@ export const settingsSeed = {
       'With 5 years of expertise in construction, we specialise in renovation, reinforced concrete and training in architectural design software to prepare the next generation of building and public works professionals.'
     ),
     videoPortrait: { url: '/videos/hero-portrait.mp4', publicId: '', resourceType: 'video' },
+    videoLandscape: { url: '/videos/hero-landscape.mp4', publicId: '', resourceType: 'video' },
     poster: { url: '/videos/hero-poster.jpg', publicId: '', resourceType: 'image' },
     overlayOpacity: 0.55,
     ctaPrimary: { label: t('Demander un devis', 'Request a quote'), link: '/contact?type=devis' },
