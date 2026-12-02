@@ -34,7 +34,7 @@ export function createApp() {
       },
       credentials: true,
       methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
-      allowedHeaders: ['Content-Type', 'X-Requested-With'],
+      allowedHeaders: ['Content-Type', 'X-Requested-With', 'Authorization'],
       maxAge: 86400,
     })
   );

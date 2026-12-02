@@ -27,6 +27,9 @@ export function issueSession(res, admin) {
     issuer: 'rassoul-btp-api',
   });
   res.cookie(COOKIE_NAME, token, { ...cookieOptions(), maxAge: ttlMs() });
+  // Le jeton est aussi renvoyé au navigateur : l'administration l'envoie dans l'en-tête
+  // Authorization si le cookie n'est pas transmis (relais, navigateur strict…)
+  return token;
 }
 
 export function clearSession(res) {
@@ -36,7 +39,9 @@ export function clearSession(res) {
 /** Vérifie la session ; refuse les comptes désactivés ou les jetons révoqués */
 export async function requireAuth(req, _res, next) {
   try {
-    const token = req.cookies?.[COOKIE_NAME];
+    const header = req.get('authorization') || '';
+    const bearer = header.startsWith('Bearer ') ? header.slice(7).trim() : '';
+    const token = bearer || req.cookies?.[COOKIE_NAME];
     if (!token) throw new AppError(401, 'Authentification requise.');
     let payload;
     try {

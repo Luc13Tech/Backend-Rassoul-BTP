@@ -79,14 +79,14 @@ Au **premier démarrage**, l'API crée le super-administrateur et importe tout l
 - `/media` (signature d'envoi direct vers Cloudinary, médiathèque, suppression protégée si le média est utilisé)
 - `/admins` et `/logs` (super-administrateur uniquement)
 
-Toutes les requêtes d'écriture de l'administration doivent envoyer l'en-tête `X-Requested-With: XMLHttpRequest` et `credentials: 'include'`.
+Toutes les requêtes d'écriture de l'administration envoient l'en-tête `X-Requested-With: XMLHttpRequest`. La session est portée par le cookie `rbtp_admin` (httpOnly) et, en secours, par le jeton renvoyé à la connexion (`Authorization: Bearer …`).
 
 ## Sécurité
 
 - Session JWT dans un cookie `httpOnly` + `Secure`, révocable (changement de mot de passe, désactivation, « déconnecter partout »)
 - Mots de passe bcrypt (coût 12), verrouillage 15 min après 5 échecs, temps de réponse constant
 - Rôles **super-administrateur** / **éditeur** ; impossible de supprimer ou rétrograder le dernier super-administrateur
-- Protection CSRF (Origin + en-tête obligatoire), CORS limité aux domaines du site
+- Protection CSRF (en-tête obligatoire + cookie SameSite), CORS limité aux domaines du site
 - Helmet, limitation de débit (global, connexion, formulaires, factures), champ piège anti-robots
 - Validation stricte de toutes les entrées (Zod), suppression des opérateurs MongoDB injectés, URLs `javascript:` refusées
 - Export CSV protégé contre l'injection de formules

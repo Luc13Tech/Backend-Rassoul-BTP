@@ -53,10 +53,10 @@ router.post(
     admin.lockUntil = undefined;
     admin.lastLoginAt = new Date();
     await admin.save();
-    issueSession(res, admin);
+    const token = issueSession(res, admin);
     req.admin = admin;
     await logActivity(req, 'connexion', 'Session', admin, admin.email);
-    res.json({ admin: admin.toSafeJSON() });
+    res.json({ admin: admin.toSafeJSON(), token });
   })
 );
 
@@ -86,9 +86,9 @@ router.post(
     admin.mustChangePassword = false;
     admin.tokenVersion += 1; // déconnecte les autres sessions
     await admin.save();
-    issueSession(res, admin);
+    const token = issueSession(res, admin);
     await logActivity(req, 'changement mot de passe', 'Session', admin, admin.email);
-    res.json({ admin: admin.toSafeJSON() });
+    res.json({ admin: admin.toSafeJSON(), token });
   })
 );
 
