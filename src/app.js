@@ -3,7 +3,7 @@ import helmet from 'helmet';
 import cors from 'cors';
 import compression from 'compression';
 import cookieParser from 'cookie-parser';
-import { allowedOrigins } from './config/env.js';
+import { allowedOrigins, env } from './config/env.js';
 import { dbState } from './config/db.js';
 import { sanitizeRequest } from './middleware/sanitize.js';
 import { apiLimiter } from './middleware/rateLimits.js';
@@ -16,7 +16,8 @@ export function createApp() {
   const app = express();
 
   app.disable('x-powered-by');
-  app.set('trust proxy', 1); // Render place l'API derrière un proxy
+  // Visiteur → Vercel (relais /api) → Render → API : l'IP réelle sert aux limites de requêtes
+  app.set('trust proxy', env.trustProxy);
 
   app.use(
     helmet({

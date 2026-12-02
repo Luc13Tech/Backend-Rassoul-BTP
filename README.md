@@ -3,7 +3,7 @@
 API REST de la plateforme **rassoul-btp-services.com** : contenu bilingue (FR/EN) entièrement éditable depuis l'administration, factures numérotées, formulaires (contact, devis, inscriptions aux formations) et médiathèque Cloudinary.
 
 - **Stack** : Node.js ≥ 20 · Express 4 · MongoDB (Mongoose 8) · Cloudinary · Zod
-- **Hébergement** : Render — `https://api.rassoul-btp-services.com`
+- **Hébergement** : Render — `https://backend-rassoul-btp.onrender.com`, relayée par Vercel sous `https://rassoul-btp-services.com/api` (même domaine que le site : cookies de session compatibles avec tous les navigateurs)
 
 ## Démarrage local
 
@@ -43,8 +43,9 @@ Scripts utiles :
 | `SUPERADMIN_EMAIL` | `rassoulbtpservice@gmail.com` |
 | `SUPERADMIN_PASSWORD` | mot de passe provisoire (12 caractères min., majuscule, minuscule, chiffre) |
 | `SEED_ON_START` | `true` |
+| `TRUST_PROXY` | `2` (Vercel + Render) |
 
-4. **Domaine** : Render → Settings → Custom Domains → `api.rassoul-btp-services.com`, puis chez le registraire un enregistrement **CNAME** `api` → `<service>.onrender.com`.
+4. **Domaine** : aucun domaine personnalisé nécessaire sur Render — le frontend Vercel relaie `/api/*` vers ce service (`vercel.json`).
 5. **MongoDB Atlas** → Network Access : autoriser `0.0.0.0/0` (Render n'a pas d'IP fixe sur l'offre gratuite).
 
 Au **premier démarrage**, l'API crée le super-administrateur et importe tout le contenu du site actuel (services, formations, réalisations, partenaires, coordonnées) avec les traductions anglaises. Les démarrages suivants ne modifient jamais les données existantes.

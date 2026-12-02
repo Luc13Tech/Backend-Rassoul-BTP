@@ -31,6 +31,8 @@ export const env = {
     password: process.env.SUPERADMIN_PASSWORD || '',
   },
   seedOnStart: process.env.SEED_ON_START !== 'false',
+  // Nombre de proxys devant l'API : Vercel (relais /api) + Render = 2
+  trustProxy: Number.isInteger(Number(process.env.TRUST_PROXY)) ? Number(process.env.TRUST_PROXY) : 2,
 };
 
 /** Origines autorisées : variables + domaine client + dev local */
