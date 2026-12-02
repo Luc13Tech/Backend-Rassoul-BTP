@@ -7,6 +7,8 @@ mongoose.set('strictQuery', true);
 
 export async function connectDB() {
   await mongoose.connect(env.mongoUri, {
+    // Nom de la base : MONGODB_DB si défini, sinon celui de l'URI (« test » par défaut chez Atlas)
+    ...(process.env.MONGODB_DB ? { dbName: process.env.MONGODB_DB } : {}),
     serverSelectionTimeoutMS: 15000,
     maxPoolSize: 10,
   });

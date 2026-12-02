@@ -33,6 +33,7 @@ Scripts utiles :
 |---|---|
 | `NODE_ENV` | `production` |
 | `MONGODB_URI` | chaîne de connexion MongoDB Atlas |
+| `MONGODB_DB` | `rassoul-btp` (nom de la base ; facultatif) |
 | `CLOUDINARY_CLOUD_NAME` / `CLOUDINARY_API_KEY` / `CLOUDINARY_API_SECRET` | clés Cloudinary |
 | `CLOUDINARY_FOLDER` | `rassoul-btp` |
 | `JWT_SECRET` | chaîne aléatoire de 48 caractères ou plus |

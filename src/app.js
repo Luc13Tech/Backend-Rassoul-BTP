@@ -38,7 +38,8 @@ export function createApp() {
     })
   );
   app.use(compression());
-  app.use(express.json({ limit: '1mb' }));
+  // inflate: false — refuse les corps compressés (aucun besoin ici, protège contre les DoS de décompression)
+  app.use(express.json({ limit: '1mb', inflate: false }));
   app.use(cookieParser());
   app.use(sanitizeRequest);
 
