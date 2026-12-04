@@ -43,3 +43,12 @@ test('nettoyage des opérateurs NoSQL', () => {
   assert.deepEqual(req.body, { email: {}, a: { ok: 2 } });
   assert.deepEqual(req.query, { q: {} });
 });
+
+test('années d’expérience remplacées par {annees}', async () => {
+  const { tokenizeYears } = await import('../src/utils/years.js');
+  assert.equal(tokenizeYears("Fort de 5 ans d'expertise", 5), "Fort de {annees} ans d'expertise");
+  assert.equal(tokenizeYears('with 5 years of experience', 5), 'with {annees} years of experience');
+  assert.equal(tokenizeYears('depuis 5 ans, rénovation', 5), 'depuis {annees} ans, rénovation');
+  assert.equal(tokenizeYears('1500 ans', 5), '1500 ans');
+  assert.equal(tokenizeYears('25 ans', 5), '25 ans');
+});

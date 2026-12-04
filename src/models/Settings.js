@@ -12,6 +12,8 @@ const Cta = new Schema({ label: i18n, link: { type: String, default: '' } }, { _
 
 const Stat = new Schema(
   {
+    // kind = 'years' : la valeur suit automatiquement company.yearsExperience
+    kind: { type: String, enum: ['', 'years'], default: '' },
     value: { type: Number, default: 0 },
     suffix: { type: String, default: '' },
     label: i18n,
@@ -24,12 +26,25 @@ const Stat = new Schema(
  * Paramètres globaux du site — document unique (key = "main").
  * Tout ce qui est affiché hors listes (services, formations…) est ici.
  */
+const PaymentMethod = new Schema(
+  {
+    label: { type: String, required: true, trim: true },
+    details: { type: String, default: '', trim: true },
+    active: { type: Boolean, default: true },
+  },
+  { _id: false }
+);
+
 const SettingsSchema = new Schema(
   {
     key: { type: String, default: 'main', unique: true },
+    /** Migrations de données déjà appliquées (voir src/migrations.js) */
+    migrations: { type: [String], default: [] },
 
     company: {
       name: { type: String, default: 'RASSOUL BTP Services' },
+      /** Nombre d'années d'expérience : remplace {annees} dans tous les textes du site */
+      yearsExperience: { type: Number, default: 5, min: 0, max: 200 },
       shortName: { type: String, default: 'RASSOUL BTP' },
       slogan: i18n,
       logo: media,
@@ -102,6 +117,9 @@ const SettingsSchema = new Schema(
       currency: { type: String, default: 'FCFA' },
       defaultDueDays: { type: Number, default: 30, min: 0, max: 365 },
       paymentTerms: i18n,
+      /** Moyens de paiement affichés sur les factures (Wave, Orange Money, carte…) */
+      paymentMethods: { type: [PaymentMethod], default: [] },
+      // Anciens champs, conservés pour les factures émises avant la liste ci-dessus
       bankDetails: { type: String, default: '' },
       mobileMoney: { type: String, default: '' },
       thanks: i18n,

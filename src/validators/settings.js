@@ -13,6 +13,7 @@ export const settingsSchema = z
   .object({
     company: o({
       name: s(120),
+      yearsExperience: z.number().int().min(0).max(200).optional(),
       shortName: s(60),
       slogan: t(160),
       logo: m,
@@ -65,6 +66,7 @@ export const settingsSchema = z
     stats: z
       .array(
         z.object({
+          kind: z.enum(['', 'years']).optional().default(''),
           value: z.number().min(0).max(1e9),
           suffix: str(10).optional().default(''),
           label: i18n(80),
@@ -88,6 +90,16 @@ export const settingsSchema = z
       currency: s(10),
       defaultDueDays: z.number().int().min(0).max(365).optional(),
       paymentTerms: t(400),
+      paymentMethods: z
+        .array(
+          z.object({
+            label: str(60).min(1, 'Nom du moyen de paiement obligatoire.'),
+            details: str(300).optional().default(''),
+            active: z.boolean().optional().default(true),
+          })
+        )
+        .max(12)
+        .optional(),
       bankDetails: s(600),
       mobileMoney: s(200),
       thanks: t(200),

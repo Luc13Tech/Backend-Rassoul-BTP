@@ -1,6 +1,7 @@
 import { env } from './config/env.js';
 import { Admin } from './models/index.js';
 import { seedIfEmpty } from '../scripts/seedData.js';
+import { runMigrations } from './migrations.js';
 
 /** Crée le premier super-administrateur si aucun compte n'existe */
 export async function ensureSuperAdmin() {
@@ -23,4 +24,5 @@ export async function ensureSuperAdmin() {
 export async function bootstrap() {
   await ensureSuperAdmin();
   if (env.seedOnStart) await seedIfEmpty();
+  await runMigrations();
 }

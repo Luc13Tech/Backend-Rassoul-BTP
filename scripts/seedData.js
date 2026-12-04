@@ -14,8 +14,10 @@ const u = (id) => `https://images.unsplash.com/photo-${id}?ixlib=rb-4.0.3&auto=f
 /* ─── Paramètres du site ────────────────────────────────── */
 export const settingsSeed = {
   key: 'main',
+  migrations: ['years-token-v1', 'payment-methods-v1'],
   company: {
     name: 'RASSOUL BTP Services',
+    yearsExperience: 5,
     shortName: 'RASSOUL BTP',
     slogan: t('La lumière dans la construction', 'The light in construction'),
     logo: { url: '/brand/logo-rassoul-btp.png', publicId: '', resourceType: 'image', alt: t('Logo RASSOUL BTP Services', 'RASSOUL BTP Services logo') },
@@ -39,8 +41,8 @@ export const settingsSeed = {
     title: t('RASSOUL BTP Services', 'RASSOUL BTP Services'),
     subtitle: t('La lumière dans la construction', 'The light in construction'),
     text: t(
-      "Fort de 5 ans d'expertise dans le domaine de la construction, nous sommes spécialistes en rénovation, béton armé et formation aux logiciels de conception architecturale pour former la prochaine génération de professionnels du BTP.",
-      'With 5 years of expertise in construction, we specialise in renovation, reinforced concrete and training in architectural design software to prepare the next generation of building and public works professionals.'
+      "Fort de {annees} ans d'expertise dans le domaine de la construction, nous sommes spécialistes en rénovation, béton armé et formation aux logiciels de conception architecturale pour former la prochaine génération de professionnels du BTP.",
+      'With {annees} years of expertise in construction, we specialise in renovation, reinforced concrete and training in architectural design software to prepare the next generation of building and public works professionals.'
     ),
     videoPortrait: { url: '/videos/hero-portrait.mp4', publicId: '', resourceType: 'video' },
     videoLandscape: { url: '/videos/hero-landscape.mp4', publicId: '', resourceType: 'video' },
@@ -56,8 +58,8 @@ export const settingsSeed = {
     },
     title: t('Notre expertise au service de vos projets', 'Our expertise at the service of your projects'),
     body: t(
-      "RASSOUL BTP est une entreprise spécialisée dans le domaine du Bâtiment et des Travaux Publics avec 5 ans d'expérience dans le secteur. Avec une expertise solide et une équipe de professionnels qualifiés, nous réalisons des projets de construction, de rénovation, de béton armé et d'aménagement de haute qualité.",
-      'RASSOUL BTP is a company specialising in building and public works, with 5 years of experience in the sector. With solid expertise and a team of qualified professionals, we deliver high-quality construction, renovation, reinforced concrete and development projects.'
+      "RASSOUL BTP est une entreprise spécialisée dans le domaine du Bâtiment et des Travaux Publics avec {annees} ans d'expérience dans le secteur. Avec une expertise solide et une équipe de professionnels qualifiés, nous réalisons des projets de construction, de rénovation, de béton armé et d'aménagement de haute qualité.",
+      'RASSOUL BTP is a company specialising in building and public works, with {annees} years of experience in the sector. With solid expertise and a team of qualified professionals, we deliver high-quality construction, renovation, reinforced concrete and development projects.'
     ),
     sloganText: t(
       'Notre slogan « La lumière dans la construction » reflète notre engagement à éclairer chaque projet avec innovation, précision et expertise. Nous croyons en la puissance de la lumière pour révéler la beauté et la fonctionnalité des espaces que nous créons.',
@@ -77,7 +79,7 @@ export const settingsSeed = {
   stats: [
     { value: 1500, suffix: '', label: t('Projets réalisés', 'Completed projects'), icon: 'building' },
     { value: 570, suffix: '', label: t('Clients satisfaits', 'Satisfied clients'), icon: 'users' },
-    { value: 5, suffix: '', label: t("Années d'expérience", 'Years of experience'), icon: 'award' },
+    { kind: 'years', value: 5, suffix: '', label: t("Années d'expérience", 'Years of experience'), icon: 'award' },
   ],
   sections: {
     services: {
@@ -107,8 +109,8 @@ export const settingsSeed = {
   },
   footer: {
     about: t(
-      'Spécialiste en construction depuis 5 ans, rénovation, béton armé et formation aux logiciels de conception architecturale. Nous transformons vos idées en réalités durables et innovantes.',
-      'A construction specialist for 5 years — renovation, reinforced concrete and training in architectural design software. We turn your ideas into lasting, innovative realities.'
+      'Spécialiste en construction depuis {annees} ans, rénovation, béton armé et formation aux logiciels de conception architecturale. Nous transformons vos idées en réalités durables et innovantes.',
+      'A construction specialist for {annees} years — renovation, reinforced concrete and training in architectural design software. We turn your ideas into lasting, innovative realities.'
     ),
     copyright: t('Tous droits réservés.', 'All rights reserved.'),
   },
@@ -118,8 +120,15 @@ export const settingsSeed = {
     currency: 'FCFA',
     defaultDueDays: 30,
     paymentTerms: t('30 jours net à réception de facture.', '30 days net from receipt of invoice.'),
+    paymentMethods: [
+      { label: 'Wave', details: '', active: true },
+      { label: 'Orange Money', details: '', active: true },
+      { label: 'Mobile Money', details: '+221 77 439 74 27', active: true },
+      { label: 'Carte bancaire', details: '', active: true },
+      { label: 'Virement bancaire', details: '', active: false },
+    ],
     bankDetails: '',
-    mobileMoney: '+221 77 439 74 27',
+    mobileMoney: '',
     thanks: t('Merci pour votre confiance !', 'Thank you for your trust!'),
     legalMentions: t('', ''),
     showLogo: true,

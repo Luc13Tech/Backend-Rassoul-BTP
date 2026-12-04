@@ -82,6 +82,7 @@ const InvoiceSchema = new Schema(
       paymentTerms: String,
       bankDetails: String,
       mobileMoney: String,
+      paymentMethods: { type: [{ label: String, details: String, _id: false }], default: undefined },
       thanks: String,
       legalMentions: String,
       accentColor: String,

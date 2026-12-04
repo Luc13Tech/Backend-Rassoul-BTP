@@ -66,8 +66,11 @@ export async function createInvoice(input) {
       email: company.emailPublic,
       phone: company.phone,
       paymentTerms: pick(cfg.paymentTerms),
-      bankDetails: cfg.bankDetails,
-      mobileMoney: cfg.mobileMoney,
+      paymentMethods: (cfg.paymentMethods || [])
+        .filter((m) => m.active !== false && m.label)
+        .map((m) => ({ label: m.label, details: m.details || '' })),
+      bankDetails: cfg.paymentMethods?.length ? '' : cfg.bankDetails,
+      mobileMoney: cfg.paymentMethods?.length ? '' : cfg.mobileMoney,
       thanks: pick(cfg.thanks),
       legalMentions: pick(cfg.legalMentions),
       accentColor: cfg.accentColor,
